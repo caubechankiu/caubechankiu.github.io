@@ -1,11 +1,11 @@
-+++
-date = '2021-02-09T09:47:31+07:00'
-draft = false
-title = 'Idempotency'
-summary = 'Tính bất biến là gì và làm thế nào để sử dụng nó một cách hợp lý'
-tags = ['system design', 'distributed system']
-categories = []
-+++
+---
+date: '2021-02-09T09:47:31+07:00'
+draft: false
+title: 'Idempotency'
+summary: 'Tính bất biến là gì và làm thế nào để sử dụng nó một cách hợp lý'
+tags: ['system design', 'distributed system']
+categories: []
+---
 
 ## Idempotency
 

@@ -1,11 +1,11 @@
-+++
-date = '2023-12-21T09:47:31+07:00'
-draft = false
-title = 'Transaction Outbox Pattern'
-summary = 'Transaction Outbox Pattern: Giải pháp đảm bảo tính nhất quán trong hệ thống phân tán'
-tags = ['microservice', 'consistency', 'distributed system']
-categories = []
-+++
+---
+date: '2023-12-21T09:47:31+07:00'
+draft: false
+title: 'Transaction Outbox Pattern'
+summary: 'Transaction Outbox Pattern: Giải pháp đảm bảo tính nhất quán trong hệ thống phân tán'
+tags: ['microservice', 'consistency', 'distributed system']
+categories: []
+---
 
 ## Transaction Outbox Pattern: Giải pháp đảm bảo tính nhất quán trong hệ thống phân tán
 

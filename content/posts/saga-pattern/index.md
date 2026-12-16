@@ -1,11 +1,11 @@
-+++
-date = '2023-02-01T09:47:31+07:00'
-draft = false
-title = 'Saga Pattern'
-summary = 'Saga Pattern là một mẫu thiết kế (design pattern) dùng để quản lý giao dịch giữa nhiều service độc lập trong kiến trúc microservices'
-tags = ['microservice', 'distributed transaction']
-categories = []
-+++
+---
+date: '2023-02-01T09:47:31+07:00'
+draft: false
+title: 'Saga Pattern'
+summary: 'Saga Pattern là một mẫu thiết kế (design pattern) dùng để quản lý giao dịch giữa nhiều service độc lập trong kiến trúc microservices'
+tags: ['microservice', 'distributed transaction']
+categories: []
+---
 
 Các ứng dụng monolithic dựa vào ACID để đảm bảo tính toàn vẹn dữ liệu, nhưng khi phức tạp, hạn chế của nó trở nên rõ ràng. Microservices giải quyết nhiều vấn đề này, nhưng tạo thách thức trong quản lý transaction phân tán và duy trì tính nhất quán dữ liệu.
 

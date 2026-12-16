@@ -1,11 +1,11 @@
-+++
-date = '2022-12-17T10:43:32+07:00'
-draft = false
-title = 'Git merge vs rebase'
-summary = 'Nếu bạn từng làm việc trên một dự án Git có nhiều branch, có lẽ bạn đã từng phải tìm cách đưa các thay đổi từ feature branch về lại main branch, hoặc giữ cho feature branch luôn được cập nhật từ main branch. Giờ nên xài `git merge`, `git rebase` hay `squash commit`?'
-tags = ['git']
-categories = []
-+++
+---
+date: '2022-12-17T10:43:32+07:00'
+draft: false
+title: 'Git merge vs rebase'
+summary: 'Nếu bạn từng làm việc trên một dự án Git có nhiều branch, có lẽ bạn đã từng phải tìm cách đưa các thay đổi từ feature branch về lại main branch, hoặc giữ cho feature branch luôn được cập nhật từ main branch. Giờ nên xài `git merge`, `git rebase` hay `squash commit`?'
+tags: ['git']
+categories: []
+---
 
 Nếu bạn từng làm việc trên một dự án Git có nhiều branch, có lẽ bạn đã từng phải tìm cách đưa các thay đổi từ feature branch về lại main branch, hoặc giữ cho feature branch luôn được cập nhật từ main branch. Câu hỏi lớn đặt ra là: chúng ta nên dùng `git merge`, `git rebase`, hay nên `squash commit`?
 

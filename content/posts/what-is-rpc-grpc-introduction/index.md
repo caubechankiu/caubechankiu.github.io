@@ -1,8 +1,10 @@
 ---
-title: "gRPC là gì? Giới thiệu về gRPC"
-date: 2023-07-15T10:00:00+07:00
+date: '2023-07-15T10:00:00+07:00'
+draft: false
+title: 'gRPC là gì? Giới thiệu về gRPC'
 summary: 'gRPC là một framework RPC (Remote Procedure Call) mã nguồn mở được Google tạo ra vào năm 2016. Đây là phiên bản viết lại của cơ sở hạ tầng RPC nội bộ mà Google đã sử dụng trong nhiều năm.'
-tags: ["grpc", "microservice"]
+tags: ['grpc', 'microservice']
+categories: []
 ---
 
 # gRPC là gì? Giới thiệu về gRPC

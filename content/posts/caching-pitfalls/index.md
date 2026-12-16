@@ -1,16 +1,16 @@
 ---
-date: 2023-07-25
+date: '2023-07-25'
 draft: false
-title: "Caching Pitfalls"
+title: 'Caching Pitfalls'
 summary: 'Caching là một khái niệm quan trọng trong thiết kế hệ thống, đóng vai trò then chốt cho hiệu suất nhưng cũng có thể gây ra nhiều vấn đề nếu không được xử lý đúng cách.'
-tags: ["caching", "system design"]
+tags: ['caching', 'system design']
 categories: []
 ---
 
 ## Caching là gì và tại sao nó quan trọng?
 
 Caching là một khái niệm quan trọng trong thiết kế hệ thống, đóng vai trò then chốt cho hiệu suất nhưng cũng có thể gây ra nhiều vấn đề nếu không được xử lý đúng cách. Về cơ bản, caching giống như một lớp bộ nhớ lưu trữ bản sao của dữ liệu thường xuyên được truy cập. Đây là chiến lược giúp tăng tốc hệ thống bằng cách giữ sẵn dữ liệu, giảm nhu cầu phải lấy dữ liệu từ cơ sở dữ liệu chậm hơn mỗi khi có yêu cầu.
-{{<figure src="./image1.png" width="600px" class="center">}}
+![](./image1.png)
 Ví dụ, hãy nghĩ về một cơ sở dữ liệu chứa hồ sơ người dùng. Một bộ nhớ cache cho cơ sở dữ liệu này có thể lưu trữ các hồ sơ người dùng phổ biến nhất, để khi ai đó xem hồ sơ, nó tải ngay lập tức thay vì phải truy vấn cơ sở dữ liệu mỗi lần xem.
 
 Mặc dù mang lại những lợi ích về hiệu suất, caching cũng đưa ra những thách thức mới. Hãy cùng tìm hiểu những vấn đề phổ biến có thể xảy ra.
@@ -20,7 +20,7 @@ Mặc dù mang lại những lợi ích về hiệu suất, caching cũng đưa 
 Hãy tưởng tượng một máy chủ web sử dụng Redis để cache các trang trong một khoảng thời gian nhất định. Các trang này yêu cầu nhiều lệnh gọi cơ sở dữ liệu và mất vài giây để hiển thị. Với caching, hệ thống vẫn đáp ứng tốt dưới tải cao vì các trang nặng về tài nguyên được phục vụ từ cache.
 
 Tuy nhiên, trong điều kiện lưu lượng cực cao, nếu một trang được cache hết hạn, nhiều luồng trên toàn bộ cụm web có thể cố gắng làm mới trang đã hết hạn cùng một lúc. Dòng yêu cầu này có thể làm quá tải cơ sở dữ liệu, có khả năng gây lỗi hệ thống và ngăn trang được cache lại.
-{{<figure src="./image2.png" width="500px" class="center">}}
+![](./image2.png)
 
 ### Cách ngăn chặn Cache Stampede:
 
@@ -38,7 +38,7 @@ Tuy nhiên, trong điều kiện lưu lượng cực cao, nếu một trang đư
 ## Cache Penetration (Xâm nhập cache)
 
 Điều này xảy ra khi có yêu cầu về dữ liệu không tồn tại trong cache hoặc cơ sở dữ liệu. Điều này dẫn đến tải không cần thiết, khi hệ thống cố gắng truy xuất dữ liệu không tồn tại. Điều này có thể làm mất ổn định toàn bộ hệ thống nếu khối lượng yêu cầu cao.
-{{<figure src="./image3.png" width="500px" class="center">}}
+![](./image3.png)
 
 ### Cách giảm thiểu Cache Penetration:
 
@@ -54,7 +54,7 @@ Tuy nhiên, trong điều kiện lưu lượng cực cao, nếu một trang đư
 
 Hãy tưởng tượng: toàn bộ hệ thống cache đột nhiên gặp sự cố. Điều gì xảy ra tiếp theo? Khi không có lớp cache, mọi yêu cầu đều trực tiếp đổ vào cơ sở dữ liệu. Sự gia tăng đột ngột về lưu lượng này có thể dễ dàng làm quá tải cơ sở dữ liệu, đe dọa sự ổn định tổng thể của hệ thống. Điều tồi tệ hơn? Người dùng bắt đầu liên tục nhấn làm mới, làm trầm trọng thêm vấn đề.
 
-{{<figure src="./image4.png" width="500px" class="center">}}
+![](./image4.png)
 
 Một người anh em họ gần gũi với Cache Crash là Cache Avalanche (Hiện tượng tuyết lở cache). Điều này có thể xảy ra trong hai kịch bản:
 1. Khi một lượng lớn dữ liệu được cache hết hạn cùng một lúc.

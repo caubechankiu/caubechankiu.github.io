@@ -1,11 +1,11 @@
-+++
-date = '2021-04-02T10:43:32+07:00'
-draft = false
-title = 'CAP Theorem'
-summary = 'Hiểu đúng về sự đánh đổi trong hệ thống phân tán. Định lý CAP (CAP Theorem) là một nguyên tắc quan trọng trong lĩnh vực hệ thống phân tán, được nhà khoa học máy tính Eric Brewer đề xuất vào năm 2000'
-tags = ['distributed system', 'database']
-categories = []
-+++
+---
+date: '2021-04-02T10:43:32+07:00'
+draft: false
+title: 'CAP Theorem'
+summary: 'Hiểu đúng về sự đánh đổi trong hệ thống phân tán. Định lý CAP (CAP Theorem) là một nguyên tắc quan trọng trong lĩnh vực hệ thống phân tán, được nhà khoa học máy tính Eric Brewer đề xuất vào năm 2000'
+tags: ['distributed system', 'database']
+categories: []
+---
 
 Hiểu đúng về sự đánh đổi trong hệ thống phân tán.
 
@@ -25,7 +25,7 @@ Vì không thể đạt được cả ba yếu tố trên cùng lúc, các hệ 
 - **AP (Availability + Partition Tolerance):** Hệ thống đảm bảo luôn phản hồi yêu cầu và chịu được phân vùng, nhưng có thể trả về dữ liệu cũ hoặc không nhất quán.
 - **CA (Consistency + Availability):** Hệ thống đảm bảo cả tính nhất quán và sẵn sàng, nhưng không thể chịu được lỗi phân vùng. Tuy nhiên, trong môi trường thực tế, không có hệ thống phân tán nào hoàn toàn thuộc mô hình CA vì phân vùng mạng là điều không thể tránh khỏi.
 
-{{<figure src="./image1.png" width="500px" class="center">}}
+![](./image1.png)
 
 ## 3. Ứng dụng thực tế của định lý CAP
 

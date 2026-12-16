@@ -1,11 +1,11 @@
-+++
-date = '2024-11-15T09:47:31+07:00'
-draft = false
-title = 'Bài toán đồng thuận và thuật toán Raft'
-summary = 'Bài toán đồng thuận là một trong những bài toán cơ bản trong lý thuyết máy tính. Bài toán này được đặt ra để giải quyết vấn đề đồng thuận trong một hệ thống phân tán. Trong bài toán này, các node trong hệ thống cần đạt được sự đồng thuận về một giá trị nào đó.'
-tags = ['consensus', 'distributed system']
-categories = []
-+++
+---
+date: '2024-11-15T09:47:31+07:00'
+draft: false
+title: 'Bài toán đồng thuận và thuật toán Raft'
+summary: 'Bài toán đồng thuận là một trong những bài toán cơ bản trong lý thuyết máy tính. Bài toán này được đặt ra để giải quyết vấn đề đồng thuận trong một hệ thống phân tán. Trong bài toán này, các node trong hệ thống cần đạt được sự đồng thuận về một giá trị nào đó.'
+tags: ['consensus', 'distributed system']
+categories: []
+---
 
 # Đồng thuận trong hệ thống phân tán
 **Bài toán 2 đại tướng:** Có 2 vị tướng cầm các cánh quân khác nhau xung quanh thành phố mà họ dự định tấn công. Hai vị tướng chỉ có thể liên lạc thông qua lính truyền tin. Hai vị tướng cần phải thống nhất với nhau về quyết định tấn công hoặc rút lui. Do đó cần đồng thuận về một quyết định để cùng phối hợp với nhau.

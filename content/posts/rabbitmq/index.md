@@ -1,11 +1,11 @@
-+++
-date = '2023-12-17T23:40:15+07:00'
-draft = false
-title = 'Rabbitmq'
-summary = 'RabbitMQ là gì, cách nó hoạt động, và làm thế nào nó có thể biến hệ thống của bạn trở nên linh hoạt và đáng tin cậy hơn.'
-tags = ['message queue', 'microservice']
-categories = []
-+++
+---
+date: '2023-12-17T23:40:15+07:00'
+draft: false
+title: 'Rabbitmq'
+summary: 'RabbitMQ là gì, cách nó hoạt động, và làm thế nào nó có thể biến hệ thống của bạn trở nên linh hoạt và đáng tin cậy hơn.'
+tags: ['message queue', 'microservice']
+categories: []
+---
 
 # RabbitMQ là gì và tại sao bạn cần nó để xây dựng các ứng dụng phân tán?
 

@@ -1,11 +1,11 @@
-+++
-date = '2023-03-04T09:47:31+07:00'
-draft = false
-title = 'Load Balancer'
-summary = 'Trong thế giới hệ thống phân tán và ứng dụng web hiện đại, **Load Balancer (bộ cân bằng tải)** là một trong những thành phần quan trọng nhất. Nó giúp hệ thống đảm bảo **tính khả dụng cao (high availability)**, **hiệu suất tối ưu (performance)** và **khả năng mở rộng (scalability)**.'
-tags = ['load balancer']
-categories = []
-+++
+---
+date: '2023-03-04T09:47:31+07:00'
+draft: false
+title: 'Load Balancer'
+summary: 'Trong thế giới hệ thống phân tán và ứng dụng web hiện đại, **Load Balancer (bộ cân bằng tải)** là một trong những thành phần quan trọng nhất. Nó giúp hệ thống đảm bảo **tính khả dụng cao (high availability)**, **hiệu suất tối ưu (performance)** và **khả năng mở rộng (scalability)**.'
+tags: ['load balancer']
+categories: []
+---
 
 ## 1. Load Balancer là gì?
 Load Balancer là một thành phần đứng giữa client và server, có nhiệm vụ phân phối các request từ client đến nhiều server backend.

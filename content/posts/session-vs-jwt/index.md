@@ -1,11 +1,11 @@
-+++
-date = '2020-02-01T09:47:31+07:00'
-draft = false
-title = 'Session vs Jwt'
-summary = 'Session-based authentication vs JSON Web Tokens (JWTs)'
-tags = ['authentication']
-categories = []
-+++
+---
+date: '2020-02-01T09:47:31+07:00'
+draft: false
+title: 'Session vs Jwt'
+summary: 'Session-based authentication vs JSON Web Tokens (JWTs)'
+tags: ['authentication']
+categories: []
+---
 
 ## 1. Session-based authentication
 ![](session.png)
@@ -23,7 +23,7 @@ Một lợi thế của session là có thể **thu hồi (revoke) ngay lập t�
 
 Mặc dù cách này hoạt động tốt, nhưng nó làm tăng độ phức tạp và có thể gây ra độ trễ do mỗi yêu cầu phải thực hiện một truy vấn đến session storage.
 
-{{<figure src="./image2.png" width="500px" class="center">}}
+![](./image2.png)
 
 ## 2. Authentication using JWT
 ![](jwt.png)
@@ -54,7 +54,7 @@ Refresh token giúp **cân bằng giữa bảo mật và trải nghiệm ngườ
 
 Điều quan trọng là **refresh token chỉ được gửi khi access token hết hạn**, không phải trong mỗi yêu cầu. Trong khi đó, **access token sẽ được gửi trong tất cả các yêu cầu yêu cầu xác thực**.
 
-{{<figure src="./image4.png" width="500px" class="center">}}
+![](./image4.png)
 
 ## 3. Khi nào nên dùng xác thực bằng session và khi nào nên dùng JWT?
 - **Session-based authentication** phù hợp khi bạn cần **thu hồi session ngay lập tức**. Ví dụ, nếu người dùng báo cáo tài khoản bị xâm nhập, bạn có thể vô hiệu hóa session của họ ngay lập tức.

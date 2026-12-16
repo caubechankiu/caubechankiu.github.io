@@ -1,11 +1,11 @@
-+++
-date = '2020-10-14T09:47:31+07:00'
-draft = false
-title = 'Bloom Filter'
-summary = 'Nếu bạn từng nghe đến các cấu trúc dữ liệu như **Hash Table** hay **Binary Search Tree**, thì **Bloom Filter** có thể là một khái niệm thú vị tiếp theo để khám phá.'
-tags = ['algorithm']
-categories = []
-+++
+---
+date: '2020-10-14T09:47:31+07:00'
+draft: false
+title: 'Bloom Filter'
+summary: 'Nếu bạn từng nghe đến các cấu trúc dữ liệu như **Hash Table** hay **Binary Search Tree**, thì **Bloom Filter** có thể là một khái niệm thú vị tiếp theo để khám phá.'
+tags: ['algorithm']
+categories: []
+---
 
 Nếu bạn từng nghe đến các cấu trúc dữ liệu như **Hash Table** hay **Binary Search Tree**, thì **Bloom Filter** có thể là một khái niệm thú vị tiếp theo để khám phá. Bloom Filter không phải là một cấu trúc dữ liệu thông thường dùng để lưu trữ và truy xuất dữ liệu chính xác, mà là một công cụ xác suất được thiết kế để kiểm tra xem một phần tử có thuộc một tập hợp hay không. Với hiệu suất cao và khả năng tiết kiệm bộ nhớ, Bloom Filter đã trở thành một phần không thể thiếu trong nhiều hệ thống lớn như cơ sở dữ liệu, mạng, và thậm chí cả blockchain. Hãy cùng tìm hiểu chi tiết về nó!
 
@@ -39,13 +39,13 @@ Giả sử bạn có Bloom Filter với mảng bit 10 phần tử (ban đầu đ
 - Thêm "potato": Hàm băm trả về vị trí 0, 4 và 8 → mảng bit: `[1, 1, 0, 1, 1, 0, 0, 0, 1, 0]`.
 - Kiểm tra "pork chop": Hàm băm trả về 0, 5 và 8.
   - Vị trí 0 và 8 = 1 (OK), nhưng vị trí 5 = 0 → "pork chop" chắc chắn không có.
-{{<figure src="./image1.png" width="400px" class="center">}}
+![](./image1.png)
 - Kiểm tra "ribeye": Hàm băm trả về 1, 3 và 4:
   - Vị trí 1, 3 và 4 = 1 → "ribeye" có thể có (thực tế là có).
-{{<figure src="./image2.png" width="400px" class="center">}}
+![](./image2.png)
 - Kiểm tra "lemon": Hàm băm trả về 1, 4 và 8:
   - Vị trí 1, 4 và 8 = 1 → "lemon" có thể có (dù thực tế là không có) → *false positive*
-{{<figure src="./image3.png" width="400px" class="center">}}
+![](./image3.png)
 
 ## Công thức và thông số quan trọng
 

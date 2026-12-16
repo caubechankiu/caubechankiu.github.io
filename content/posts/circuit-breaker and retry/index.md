@@ -1,11 +1,11 @@
-+++
-date = '2021-02-20T09:47:31+07:00'
-draft = false
-title = 'Circuit Breaker and Retry'
-summary = 'Circuit breaker và retry là hai cơ chế quan trọng giúp tăng cường độ tin cậy và khả năng chịu lỗi của hệ thống.'
-tags = ['system design', 'distributed system']
-categories = []
-+++
+---
+date: '2021-02-20T09:47:31+07:00'
+draft: false
+title: 'Circuit Breaker and Retry'
+summary: 'Circuit breaker và retry là hai cơ chế quan trọng giúp tăng cường độ tin cậy và khả năng chịu lỗi của hệ thống.'
+tags: ['system design', 'distributed system']
+categories: []
+---
 
 Hệ thống phân tán bao gồm nhiều thành phần hoạt động trên các máy chủ khác nhau, các thành phần này có thể bị lỗi do nhiều nguyên nhân như:
 - Các vấn đề về mạng (mất kết nối, độ trễ cao, gói tin bị thất lạc)
@@ -19,16 +19,16 @@ Khi lỗi xảy ra trên bất kì thành phần nào, chúng ta nên cố gắn
 Circuit Breaker có nghĩa là cầu dao, nó hoạt động giống như ý tưởng về cầu dao điện trong thực tế. Trong lĩnh vực phần mềm, nó là một đoạn code được thêm vào để theo dõi và giám sát tình trạng của các request đến các service khác.
 
 Một request được xử lý thành công sẽ như thế này
-{{<figure src="image1.png" width="600px" class="center">}}
+![](image1.png)
 
 Khi **My Service** gọi đến **Other Service**, request sẽ đi qua **Circuit Breaker** (cũng nằm trong code của **My Service**). Sau đó **Other Service** xử lý request và response kết quả, kết quả sau đó được trả về cho user.
 
 Khi **Other Service** bị lỗi
-{{<figure src="image2.png" width="600px" class="center">}}
+![](image2.png)
 Nếu chỉ như vậy thì **Circuit Breaker** thêm vào chưa có tác dụng gì cả.
 
 Tuy nhiên, hãy giả sử rằng tất cả các request trong 3 giây qua đều bị lỗi. **Circuit Breaker** đã theo dõi các request này. Nó nhận thấy rằng tất cả các request đều bị lỗi, vì vậy thay vì thực hiện thêm bất kỳ request nào nữa, nó sẽ mở mạch (trạng thái `OPEN`), ngăn không cho bất kỳ request nào được thực hiện thêm. Các request sau đó khi mạch đã mở sẽ như thế này
-{{<figure src="image3.png" width="600px" class="center">}}
+![](image3.png)
 
 Các service có thể bị lỗi khi chúng bị quá tải với các request. Khi một service bị quá tải, việc thực hiện bất kỳ request nào khác có thể dẫn đến
 - Việc thực hiện request có thể vô nghĩa, vì chúng ta sẽ không nhận được response hợp lệ và/hoặc kịp thời.
@@ -36,7 +36,7 @@ Các service có thể bị lỗi khi chúng bị quá tải với các request.
 
 ### Fallback
 Khi không nhận được response hợp lệ, ta có thể cài đặt phương án dự phòng (fallback). Nó trông như thế này
-{{<figure src="image4.png" width="600px" class="center">}}
+![](image4.png)
 
 Ví dụ bạn có một hệ thống thương mại điện tử sử dụng AI recommendation system để đề xuất sản phẩm phù hợp cho user. Hệ thống này gọi một service bên ngoài (hoặc một mô hình AI nội bộ) để lấy danh sách sản phẩm gợi ý dựa trên hành vi mua hàng. Tuy nhiên, nếu hệ thống đề xuất bị lỗi hoặc mất kết nối, thay vì trả về danh sách rỗng, hệ thống có thể đề xuất
 - Trả về danh sách sản phẩm bán chạy nhất trong danh mục mà user quan tâm.
@@ -51,7 +51,7 @@ Tất nhiên, có những trường hợp không có giải pháp dự phòng h�
 
 ### Circuit Recovery
 Vậy khi nào thì mạch sẽ được đóng lại để cho phép các request được đi qua. Sau khi mạch mở, nó sẽ đợi trong một khoảng thời gian (có thể cấu hình được), được gọi là `Sleep Window`. Sau đó nó sẽ chuyển sang trạng thái nửa mở (`HAFL OPEN`), lúc này nó sẽ kiểm tra bằng cách cho phép một số request đi qua. Nếu service đã phục hồi, nó sẽ đóng mạch (trạng thái `CLOSED`) và tiếp tục hoạt động bình thường. Nếu các request vẫn trả về lỗi, thì nó sẽ trở về trạng thái `OPEN` và đợi 1 lần `Sleep Window` nữa
-{{<figure src="image5.png" width="600px" class="center">}}
+![](image5.png)
 
 ### Circuit Breaker Settings
 - **Failure Rate Threshold**: Ngưỡng tỉ lệ lỗi trong một khoảng thời gian dẫn đến mở mạch: (VD: nếu > 50% request lỗi trong vòng 10 giây thì mạch sẽ mở).
@@ -63,7 +63,7 @@ Vậy khi nào thì mạch sẽ được đóng lại để cho phép các reque
 Retry là một cơ chế theo dõi request và tự động thử lại request đó nếu phát hiện lỗi.
 
 Như chúng ta đã biết, các service thường được chạy trên nhiều instance và đứng sau một load balancer để điều phối các request đến nó. Giả sử có một instance trong số đó bị lỗi, và request của chúng ta không may lại được chuyển hướng đến đúng instance bị hỏng đó. Trong trường hợp này, nếu chúng ta thử lại và may mắn hơn, request thử lại có thể được chuyển hướng đến instance khác vẫn còn hoạt động và request của user sẽ được xử lý thành công thay vì trả về lỗi cho lần gọi đầu tiên mà không có thử lại.
-{{<figure src="image6.png" width="600px" class="center">}}
+![](image6.png)
 
 ### Nên thử lại với những lỗi nào?
 Chúng ta nên cân nhắc thử lại chỉ khi có cơ hội thành công (mã lỗi HTTP 5xx). Ví dụ, đối với mã lỗi 503, việc thử lại có thể tốt nếu việc thử lại dẫn đến một request đến instance không bị quá tải. Ngược lại, đối với các lỗi như 4xx, việc thử lại các lỗi này sẽ lãng phí tài nguyên vì chúng sẽ không bao giờ hoạt động nếu user không thay đổi request của họ.

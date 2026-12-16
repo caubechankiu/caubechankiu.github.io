@@ -1,8 +1,10 @@
 ---
-title: "Man-in-the-Middle (MITM) Attack"
-date: 2024-11-05
-description: "Tấn công MITM là một mối đe dọa đáng lo ngại khi sử dụng internet công cộng. Bài viết này sẽ giúp bạn hiểu rõ về MITM và cách phòng tránh nó."
-tags: ["Security"]
+date: '2024-11-05'
+draft: false
+title: 'Man-in-the-Middle (MITM) Attack'
+summary: 'Tấn công MITM là một mối đe dọa đáng lo ngại khi sử dụng internet công cộng. Bài viết này sẽ giúp bạn hiểu rõ về MITM và cách phòng tránh nó.'
+tags: ['Security']
+categories: []
 ---
 
 # Man-in-the-Middle (MITM): Kẻ Nghe Trộm Vô Hình Đang Rình Rập Dữ Liệu Của Bạn
@@ -17,7 +19,7 @@ Hãy tưởng tượng bạn đang thì thầm một mật khẩu với ngân h�
 
 **Man-in-the-Middle** là một hình thức tấn công mạng mà kẻ xấu bí mật xen vào giữa hai bên đang giao tiếp, sau đó giả mạo cả hai bên để chặn, đánh cắp hoặc thay đổi dữ liệu được truyền đi. Cả hai nạn nhân đều tin rằng họ đang giao tiếp trực tiếp với nhau, trong khi thực tế họ đang "nói chuyện" với kẻ tấn công.
 
-{{<figure src="man-in-middle-attack.png" width="500px" class="center">}}
+![](man-in-middle-attack.png)
 
 Cơ chế tấn công MITM diễn ra qua ba giai đoạn cơ bản:
 
@@ -64,7 +66,7 @@ Tin tốt là hầu hết các cuộc tấn công MITM có thể được ngăn 
     * **Quy tắc Vàng:** Đừng bao giờ nhập thông tin nhạy cảm (mật khẩu, thẻ) trên một trang web không hiển thị **biểu tượng ổ khóa** và tiền tố **$https://$** trong thanh địa chỉ.
     * Hãy cẩn thận với những trang web ban đầu là HTTPS nhưng đột nhiên chuyển thành HTTP khi bạn bắt đầu nhập dữ liệu.
 
-{{<figure src="detecting-man-in-middle-attack.png" width="500px" class="center">}}
+![](detecting-man-in-middle-attack.png)
 
 2.  **Sử dụng VPN (Mạng riêng ảo) trên Wi-Fi Công cộng:**
     * **VPN** là tuyến phòng thủ tốt nhất. Nó mã hóa toàn bộ dữ liệu của bạn trước khi nó rời khỏi thiết bị, khiến bất kỳ kẻ tấn công nào chặn được dữ liệu cũng chỉ thấy một "mớ bòng bong" vô nghĩa.

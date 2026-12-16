@@ -1,11 +1,11 @@
-+++
-date = '2020-04-01T10:43:32+07:00'
-draft = false
-title = 'Consistent Hashing'
-summary = 'Trong các hệ thống phân tán như caching (Redis, Memcached), load balancing, distributed databases (Cassandra, DynamoDB), việc phân phối dữ liệu một cách hiệu quả giữa các node là một bài toán quan trọng.'
-tags = ['distributed system', 'load balancer']
-categories = []
-+++
+---
+date: '2020-04-01T10:43:32+07:00'
+draft: false
+title: 'Consistent Hashing'
+summary: 'Trong các hệ thống phân tán như caching (Redis, Memcached), load balancing, distributed databases (Cassandra, DynamoDB), việc phân phối dữ liệu một cách hiệu quả giữa các node là một bài toán quan trọng.'
+tags: ['distributed system', 'load balancer']
+categories: []
+---
 
 ## 1. Giới thiệu
 Trong các hệ thống phân tán như **caching (Redis, Memcached), load balancing, distributed databases (Cassandra, DynamoDB)**, việc phân phối dữ liệu một cách hiệu quả giữa các node là một bài toán quan trọng.
@@ -57,7 +57,7 @@ Consistent Hashing hoạt động bằng cách ánh xạ các node trong cluster
 
 Thực hiện hash từng node trong cluster thành một số nguyên nằm trong một phạm vi số được xác định trước. Phạm vi này được thiết kế dựa trên sự cân nhắc của kiến trúc sư hệ thống, tùy thuộc vào số lượng server tối đa mà hệ thống có thể mở rộng.
 
-{{<figure src="./image1.png" width="500px" class="center">}}
+![](./image1.png)
 
 Các node s0, s1, s2, s3 được đặt trên vòng tròn như hình trên, lưu ý trên thực tế thì các node sẽ không phân bố đều trên vòng tròn như vậy.
 
@@ -65,7 +65,7 @@ Các node s0, s1, s2, s3 được đặt trên vòng tròn như hình trên, lư
 
 Khi một key (dữ liệu) cần được lưu, hệ thống tính giá trị hash của key và đặt nó lên vòng tròn. Dữ liệu sẽ được gán cho **node gần nhất theo chiều kim đồng hồ**.
 
-{{<figure src="./image2.png" width="500px" class="center">}}
+![](./image2.png)
 
 Dữ liệu k0 được lưu ở s0 và tương tự k1 -> s1, k2 -> s2, k3 -> s3
 
@@ -73,20 +73,20 @@ Dữ liệu k0 được lưu ở s0 và tương tự k1 -> s1, k2 -> s2, k3 -> s
 
 - **Thêm node**: Chỉ dữ liệu thuộc về node kế tiếp (theo chiều kim đồng hồ) bị ảnh hưởng.
 
-{{<figure src="./image3.png" width="500px" class="center">}}
+![](./image3.png)
 
 Khi ta thêm node s4, chỉ những dữ liệu nằm giữa s3 và s4 trước đây được lưu ở s0 thì sẽ cần chuyển sang s4, còn lại các dữ liệu khác thì được giữ nguyên
 
 - **Xóa node**: Dữ liệu của node bị xóa sẽ được chuyển sang node kế tiếp.
 
-{{<figure src="./image4.png" width="500px" class="center">}}
+![](./image4.png)
 
 Khi node s1 bị xoá, chỉ những dữ liệu nằm giữa s0 và s1 trước đây được lưu ở s1 thì sẽ cần chuyển sang s2, còn lại các dữ liệu khác thì được giữ nguyên
 
 ### 3.2 Virtual Node (Vnode)
 Trên thực tế trong đa số trường hợp, các node sẽ không phân bố đều trên vòng tròn mà sẽ phân bố không đồng đều như hình dưới đây.
 
-{{<figure src="./image5.png" width="500px" class="center">}}
+![](./image5.png)
 
 Trong trường hợp này, dữ liệu sẽ không được phân bố đồng đều lên các node mà node s2 sẽ chứa nhiều dữ liệu nhất, do đó nó cũng sẽ phải gánh nhiều tải hơn so với các node còn lại
 
@@ -98,7 +98,7 @@ Trong trường hợp này, dữ liệu sẽ không được phân bố đồng 
     - 10 - 100 node thật → 50 - 200 vnode mỗi node thật.
     - Hơn 100 node thật → 10 - 50 vnode mỗi node thật.
 
-{{<figure src="./image6.png" width="500px" class="center">}}
+![](./image6.png)
 
 Ví dụ này ta có 3 node thật, mỗi node thật có thêm 2 node ảo. Như vậy data đã được phân bố đều hơn trên 2 node thật.
 

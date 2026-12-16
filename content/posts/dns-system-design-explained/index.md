@@ -1,11 +1,11 @@
-+++
-date = '2024-10-10T10:00:00+07:00'
-draft = false
-title = 'Hệ thống DNS: Thiết kế và Hoạt động'
-summary = 'DNS (Domain Name System) là xương sống của internet, nó dịch các tên miền mà con người có thể đọc được, chẳng hạn như google.com, thành các địa chỉ IP mà máy tính có thể hiểu được.'
-tags = ['dns', 'networking', 'internet']
-categories = []
-+++
+---
+date: '2024-10-10T10:00:00+07:00'
+draft: false
+title: 'Hệ thống DNS: Thiết kế và Hoạt động'
+summary: 'DNS (Domain Name System) là xương sống của internet, nó dịch các tên miền mà con người có thể đọc được, chẳng hạn như google.com, thành các địa chỉ IP mà máy tính có thể hiểu được.'
+tags: ['dns', 'networking', 'internet']
+categories: []
+---
 
 DNS (Domain Name System) là xương sống của internet, nó dịch các tên miền mà con người có thể đọc được, chẳng hạn như google.com, thành các địa chỉ IP mà máy tính có thể hiểu được.
 

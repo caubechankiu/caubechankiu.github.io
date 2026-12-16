@@ -1,11 +1,11 @@
-+++
-date = '2023-11-15T09:47:31+07:00'
-draft = false
-title = 'What Is A CDN? How Does It Work?'
-summary = 'CDN, hay mạng phân phối nội dung (Content Delivery Network), đã xuất hiện từ cuối những năm 90. Ban đầu, nó được phát triển để tăng tốc việc phân phối nội dung HTML tĩnh cho người dùng trên toàn thế giới.'
-tags = ['cdn']
-categories = []
-+++
+---
+date: '2023-11-15T09:47:31+07:00'
+draft: false
+title: 'What Is A CDN? How Does It Work?'
+summary: 'CDN, hay mạng phân phối nội dung (Content Delivery Network), đã xuất hiện từ cuối những năm 90. Ban đầu, nó được phát triển để tăng tốc việc phân phối nội dung HTML tĩnh cho người dùng trên toàn thế giới.'
+tags: ['cdn']
+categories: []
+---
 
 ## Giới thiệu
 
@@ -22,7 +22,7 @@ CDN đã phát triển qua nhiều thập kỷ. Ngày nay, CDN nên được s�
 ### Nguyên lý cơ bản
 
 Ở cấp độ cơ bản, CDN đưa nội dung đến gần người dùng hơn. Điều này cải thiện hiệu suất của dịch vụ web theo cảm nhận của người dùng. Đã có nhiều tài liệu chứng minh rằng hiệu suất là yếu tố quan trọng đối với sự tương tác và giữ chân người dùng.
-{{<figure src="./image2.png" width="400px" class="center">}}
+![](./image2.png)
 ### Mạng lưới các điểm hiện diện (PoP)
 
 Để đưa dịch vụ đến gần người dùng hơn, CDN triển khai máy chủ tại hàng trăm địa điểm trên toàn thế giới. Các vị trí máy chủ này được gọi là Điểm hiện diện (Point of Presence), hay PoP. Một máy chủ bên trong PoP hiện nay thường được gọi là máy chủ biên (edge server). Việc có nhiều PoP trên toàn thế giới đảm bảo rằng mọi người dùng đều có thể kết nối với một máy chủ biên nhanh chóng gần họ.
@@ -32,9 +32,9 @@ CDN đã phát triển qua nhiều thập kỷ. Ngày nay, CDN nên được s�
 Các CDN khác nhau sử dụng các công nghệ khác nhau để định hướng yêu cầu của người dùng đến PoP gần nhất. Hai công nghệ phổ biến là định tuyến dựa trên DNS và Anycast.
 
 - **Định tuyến dựa trên DNS**: Mỗi PoP có địa chỉ IP riêng. Khi người dùng tra cứu địa chỉ IP cho CDN, DNS trả về địa chỉ IP của PoP gần họ nhất.
-{{<figure src="./image3.png" width="500px" class="center">}}
+![](./image3.png)
 - **Anycast**: Tất cả các PoP chia sẻ cùng một địa chỉ IP. Khi một yêu cầu đi vào mạng Anycast cho địa chỉ IP đó, mạng sẽ gửi yêu cầu đến PoP gần nhất với người yêu cầu.
-{{<figure src="./image4.png" width="500px" class="center">}}
+![](./image4.png)
 
 ### Bộ nhớ đệm và proxy ngược
 
@@ -59,13 +59,13 @@ Ngoài hiệu suất, một CDN hiện đại mang lại hai lợi ích chính k
 ### 1. Bảo mật
 
 Tất cả các CDN hiện đại đều có dung lượng mạng khổng lồ ở biên. Đây là chìa khóa để cung cấp khả năng bảo vệ DDoS hiệu quả chống lại các cuộc tấn công quy mô lớn - bằng cách có mạng với dung lượng lớn hơn nhiều so với kẻ tấn công.
-{{<figure src="./image5.png" width="500px" class="center">}}
+![](./image5.png)
 Điều này đặc biệt hiệu quả với CDN được xây dựng trên mạng Anycast. Nó cho phép CDN phân tán lưu lượng tấn công trên một số lượng lớn máy chủ.
 
 ### 2. Tính khả dụng
 
 Một CDN hiện đại cải thiện tính khả dụng. Một CDN về bản chất là phân tán cao. Bằng cách có các bản sao của nội dung có sẵn trong nhiều PoP, CDN có thể chịu đựng nhiều lỗi phần cứng hơn so với các máy chủ gốc.
-{{<figure src="./image6.png" width="500px" class="center">}}
+![](./image6.png)
 
 ## Khi nào nên sử dụng CDN?
 

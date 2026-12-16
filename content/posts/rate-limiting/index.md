@@ -1,11 +1,11 @@
-+++
-date = '2021-12-17T23:40:15+07:00'
-draft = false
-title = 'Rate Limiting'
-summary = 'Rate Limiting (giới hạn tốc độ truy cập) là một kỹ thuật kiểm soát số lượng request mà một client có thể gửi đến một hệ thống trong một khoảng thời gian nhất định.'
-tags = ['rate limiting', 'microservice', 'resiliency']
-categories = []
-+++
+---
+date: '2021-12-17T23:40:15+07:00'
+draft: false
+title: 'Rate Limiting'
+summary: 'Rate Limiting (giới hạn tốc độ truy cập) là một kỹ thuật kiểm soát số lượng request mà một client có thể gửi đến một hệ thống trong một khoảng thời gian nhất định.'
+tags: ['rate limiting', 'microservice', 'resiliency']
+categories: []
+---
 
 ## 1. What is rate limiting?
 
@@ -22,7 +22,7 @@ Leaky Bucket hoạt động dựa trên hình ảnh một chiếc xô chứa nư
 - **Nước rò rỉ với tốc độ cố định**, mô phỏng việc xử lý request theo một tốc độ ổn định.
 - Khi xô đầy, các request mới sẽ bị từ chối cho đến khi có không gian trong xô.
 
-{{<figure src="leaky-bucket.avif" width="500px" class="center">}}
+![](leaky-bucket.avif)
 
 Leaky Bucket có thể được triển khai bằng cách sử dụng **hàng đợi (queue) có kích thước cố định**:
 - Khi một request đến, nó được đưa vào queue nếu còn chỗ.
@@ -36,7 +36,7 @@ Tuy nhiên, một lượng lớn lưu lượng truy cập có thể lấp đầy
 ### 2.2. Fixed Window
 Fixed Window là một thuật toán rate limiting đơn giản, trong đó số lượng request được cho phép trong một khoảng thời gian cố định (window) nhất định. Khi cửa sổ bắt đầu, bộ đếm được đặt lại và bắt đầu đếm số lượng request cho đến khi hết thời gian của cửa sổ.
 
-{{<figure src="fixed-window.avif" width="300px" class="center">}}
+![](fixed-window.avif)
 
 - Chia thời gian thành các cửa sổ cố định có độ dài nhất định (ví dụ: 1 phút).
 - Mỗi cửa sổ có một bộ đếm để theo dõi số lượng request từ một người dùng hoặc IP.
@@ -54,7 +54,7 @@ Ví dụ, nếu một người gửi 100 request vào 12:00:59 và ngay sau đó
 ### 2.3. Sliding Log
 Sliding Log là một thuật toán rate limiting dựa trên việc lưu trữ dấu thời gian (timestamp) của từng request vào một danh sách (log). Khi một request mới đến, thuật toán sẽ kiểm tra log để xem có bao nhiêu request đã được thực hiện trong khoảng thời gian giới hạn (window). Nếu số lượng request vượt quá ngưỡng cho phép, request mới sẽ bị từ chối.
 
-{{<figure src="sliding-log.avif" width="300px" class="center">}}
+![](sliding-log.avif)
 
 - **Lưu trữ log**: Mỗi lần có request từ người dùng, hệ thống ghi lại timestamp của request đó vào một danh sách.
 - **Xóa các log cũ**: Khi một request mới đến, hệ thống loại bỏ tất cả các timestamp đã quá giới hạn thời gian quy định.
@@ -77,7 +77,7 @@ Tuy nhiên, việc lưu trữ log cho từng request có thể tốn kém. Việ
 ### 2.4. Sliding Window
 Sliding Window là một phương pháp lai kết hợp chi phí xử lý thấp của Fixed Window và các điều kiện biên được cải thiện của Sliding Log.
 
-{{<figure src="sliding-window.avif" width="300px" class="center">}}
+![](sliding-window.avif)
 
 Ví dụ: giả sử có giới hạn 100 requests/1 phút. Nếu request đến vào giây thứ 45, hệ thống sẽ tính toán số request của:
 - 45 giây đầu của cửa sổ hiện tại (ví dụ: 75 requests).  
