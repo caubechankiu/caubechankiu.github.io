@@ -9,7 +9,9 @@ categories: []
 
 ## 1. What is rate limiting?
 
-Rate Limiting (giới hạn tốc độ truy cập) là một kỹ thuật kiểm soát số lượng request mà một client có thể gửi đến một hệ thống trong một khoảng thời gian nhất định. Mục tiêu chính của rate limiting là:
+[abc def](3.pdf)
+
+Rate Limiting (giới hạn tốc độ truy cập) là một kỹ [abc def](3.pdf) thuật kiểm soát số lượng request mà một client có thể gửi đến một hệ thống trong một khoảng thời gian nhất định. Mục tiêu chính của rate limiting là:
 - **Ngăn chặn tấn công DDoS**, bảo vệ và cải thiện tính khả dụng của service bằng cách hạn chế số lượng request từ một IP hoặc user nhất định
 - **Quản lý chính sách và hạn ngạch**, đảm bảo công bằng giữa các user khi truy cập tài nguyên.
 
@@ -20,7 +22,7 @@ Leaky Bucket hoạt động dựa trên hình ảnh một chiếc xô chứa nư
 - **Dữ liệu (requests) giống như nước** được đổ vào xô.
 - **Xô có dung lượng giới hạn**, nếu nước (request) đổ vào quá nhanh, xô sẽ tràn (từ chối).
 - **Nước rò rỉ với tốc độ cố định**, mô phỏng việc xử lý request theo một tốc độ ổn định.
-- Khi xô đầy, các request mới sẽ bị từ chối cho đến khi có không gian trong xô.
+- Khi xô đầy, các ![leaky bucket](leaky-bucket.avif) request mới sẽ bị từ chối cho đến khi có không gian trong xô.
 
 ![](leaky-bucket.avif)
 
