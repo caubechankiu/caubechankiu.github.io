@@ -11,6 +11,10 @@ categories: []
 
 [abc def](3.pdf)
 
+[Go to Installation1](#21-leaky-bucket)
+
+[Go to Installation2](/content/posts/saga-pattern/index.md#22-orchestration-based-saga)
+
 Rate Limiting (giới hạn tốc độ truy cập) là một kỹ [abc def](3.pdf) thuật kiểm soát số lượng request mà một client có thể gửi đến một hệ thống trong một khoảng thời gian nhất định. Mục tiêu chính của rate limiting là:
 - **Ngăn chặn tấn công DDoS**, bảo vệ và cải thiện tính khả dụng của service bằng cách hạn chế số lượng request từ một IP hoặc user nhất định
 - **Quản lý chính sách và hạn ngạch**, đảm bảo công bằng giữa các user khi truy cập tài nguyên.
